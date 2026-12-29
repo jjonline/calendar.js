@@ -657,7 +657,7 @@ var calendar = {
     m = objDate.getMonth() + 1;
     d = objDate.getDate();
     var offset = (Date.UTC(objDate.getFullYear(), objDate.getMonth(), objDate.getDate()) - Date.UTC(1900, 0, 31)) / 86400000;
-    for (i = 1900; i < 2101 && offset > 0; i++) {
+    for (i = 1900; i <= y && offset > 0; i++) {
       temp = this.lYearDays(i);
       offset -= temp;
     }
@@ -791,7 +791,7 @@ var calendar = {
   },
   /**
    * 传入农历年月日以及传入的月份是否闰月获得详细的公历、农历object信息 <=>JSON
-   * !important! 参数区间1900.1.31~3000.12.1
+   * !important! 农历参数区间1900.1.1~3000.11.14
    * @param y  lunar year
    * @param m  lunar month
    * @param d  lunar day
@@ -809,9 +809,6 @@ var calendar = {
     if (isLeapMonth && leapMonth !== m) {
       return -1;
     } //传参要求计算该闰月公历 但该年得出的闰月与传参的月份并不同
-    if (y === 3000 && m === 12 && d > 1 || y === 1900 && m === 1 && d < 31) {
-      return -1;
-    } //超出了最大极限值
     var day = this.monthDays(y, m);
     var _day = day;
     //bugFix 2016-9-25
@@ -819,7 +816,7 @@ var calendar = {
     if (isLeapMonth) {
       _day = this.leapDays(y, m);
     }
-    if (y < 1900 || y > 3000 || d > _day) {
+    if (y < 1900 || y > 3000 || d < 1 || d > _day) {
       return -1;
     } //参数合法性效验
 
